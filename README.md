@@ -7,19 +7,25 @@ Designed to work with the Lou `app-l2-ue-soql-library` skill. All queries are re
 ## Layout
 
 ```
-queries/<id>.md    one query per file, all in a single folder
-_template.md       copy this to start a new query
-INDEX.md           generated, do not edit by hand
+queries/<id>.md                  one query per file, all in a single folder
+_template.md                     copy this to start a new query
+INDEX.md                         generated, do not edit by hand
+INSTALL.md                       step-by-step setup guide for Lou
+skill/app-l2-ue-soql-library/    the Lou skill that reads this library
 ```
 
 - `org` (the Salesforce org, for example `glis2e`) and `domain` (the business area, for example `psa`, `cpq`, `territories`, `crm`) are fields inside each file, not folders.
 - The file name must equal the `id` field.
 
+## Setting up Lou (once per person)
+
+Follow [INSTALL.md](INSTALL.md). In short: clone this repository, copy `skill/app-l2-ue-soql-library` into your Lou skills folder, set `SOQL_LIBRARY_PATH` to your clone, and make sure the `app-l2-ue-soql-library` and `certinia-psa` skills are on.
+
 ## Using the library with Lou
 
-1. Clone this repository.
-2. Set the environment variable `SOQL_LIBRARY_PATH` to the cloned folder (in Lou: `~/.lou/.env`).
-3. Ask Lou your question in plain language, for example "how many orders are stuck in Pending status today?". Lou searches the library, fills in the parameters, runs the query and shows the SOQL it used.
+Ask your question in plain language, for example "how many orders are stuck in Pending status today?". Lou searches the library, asks for any missing value (for example digital, non-digital or all orders), fills in the parameters, runs the query with your own Salesforce permissions and shows the SOQL it used.
+
+If nothing in the library fits, Lou builds the query from scratch and offers to save it here.
 
 ## Adding a query
 
@@ -35,3 +41,5 @@ INDEX.md           generated, do not edit by hand
 - Put known traps and field quirks in `notes`.
 - Mark a query `obsolete` instead of deleting it when a field or process changes.
 - Never put customer data or credentials in a query file.
+- Keep this repository private. Access is limited to the team.
+- Changes to `skill/` should keep a copy of the skill in sync with the one in your own `~/.lou/skills/` folder.
