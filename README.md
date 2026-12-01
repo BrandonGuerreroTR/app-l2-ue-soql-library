@@ -2,7 +2,7 @@
 
 A shared, team-maintained library of vetted SOQL queries for Salesforce and Certinia PSA, built by the APP-L2-UE (Digital Support) team. Each query is a Markdown file with standard metadata (the question it answers, org, domain, parameters, cost, status, owner and known traps), so people and AI agents can find the right query, adapt it safely, and report the same numbers every time.
 
-Designed to work with the Lou `soql-library` skill. All queries are read-only (`SELECT` only) and written in English.
+Designed to work with the Lou `app-l2-ue-soql-library` skill. All queries are read-only (`SELECT` only) and written in English.
 
 ## Layout
 
@@ -19,7 +19,7 @@ INDEX.md           generated, do not edit by hand
 
 1. Clone this repository.
 2. Set the environment variable `SOQL_LIBRARY_PATH` to the cloned folder (in Lou: `~/.lou/.env`).
-3. Ask Lou your question in plain language, for example "which digital orders are still pending in SAP?". Lou searches the library, fills in the parameters, runs the query and shows the SOQL it used.
+3. Ask Lou your question in plain language, for example "how many orders are stuck in Pending status today?". Lou searches the library, fills in the parameters, runs the query and shows the SOQL it used.
 
 ## Adding a query
 
