@@ -7,38 +7,26 @@ Designed to work with the Lou `soql-library` skill. All queries are read-only (`
 ## Layout
 
 ```
-queries/<org>/<domain>/<id>.md    one query per file
-_template.md                      copy this to start a new query
-INDEX.md                          generated, do not edit by hand
-scripts/library.py                lint, index, search and render helper
-.github/workflows/lint.yml        checks every pull request
+queries/<id>.md    one query per file, all in a single folder
+_template.md       copy this to start a new query
+INDEX.md           generated, do not edit by hand
 ```
 
-- `org` is the Salesforce org the query runs on (for example `glis2e`).
-- `domain` is the business area (for example `psa`, `cpq`, `territories`, `crm`).
+- `org` (the Salesforce org, for example `glis2e`) and `domain` (the business area, for example `psa`, `cpq`, `territories`, `crm`) are fields inside each file, not folders.
 - The file name must equal the `id` field.
 
 ## Using the library with Lou
 
 1. Clone this repository.
 2. Set the environment variable `SOQL_LIBRARY_PATH` to the cloned folder (in Lou: `~/.lou/.env`).
-3. Ask Lou your question in plain language, for example "how much budget is left on each milestone of this project?". Lou searches the library, fills in the parameters, runs the query and shows the SOQL it used.
-
-## Using the library without Lou
-
-```
-python scripts/library.py --path . search remaining budget milestone
-python scripts/library.py --path . render milestone-remaining-budget --param project_id=<18 character Id>
-python scripts/library.py --path . lint
-python scripts/library.py --path . index
-```
+3. Ask Lou your question in plain language, for example "which digital orders are still pending in SAP?". Lou searches the library, fills in the parameters, runs the query and shows the SOQL it used.
 
 ## Adding a query
 
-1. Copy `_template.md` into the right `queries/<org>/<domain>/` folder and rename it to the query id.
+1. Copy `_template.md` into `queries/` and rename it to the query id.
 2. Fill in every field. Write everything in English.
 3. Keep `status: draft` until someone other than the author has run it and checked the result. Then set `status: validated`, the reviewer as `owner`, and `validated_on`.
-4. Run `lint` and `index` (or ask Lou to do it), then open a pull request.
+4. Ask Lou to check the format and refresh `INDEX.md`, then commit and open a pull request.
 
 ## Rules
 
