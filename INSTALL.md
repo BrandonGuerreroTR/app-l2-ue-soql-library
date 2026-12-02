@@ -1,6 +1,6 @@
 # Installing the APP-L2-UE SOQL Library skill in Lou
 
-Do this once per person. It takes four things: the repository, the skill, one setting, and a sign-in to Salesforce the first time you run a query.
+Do this once per person. It takes four things: the repository, the skill, one setting, and, only if you want Lou to run queries for you, a sign-in to Salesforce.
 
 ## Before you start
 
@@ -53,7 +53,7 @@ That file also holds other credentials, so do not share it or paste its contents
 In Lou, open Settings, then Skills. Make sure both are switched on:
 
 - `app-l2-ue-soql-library` (this skill)
-- `certinia-psa` (runs the queries and handles the Salesforce sign-in). If you do not see it, ask Lou to find it for you.
+- `certinia-psa` (only needed if you want Lou to run queries for you; it handles the Salesforce sign-in). If you do not see it, ask Lou to find it for you.
 
 ## 5. Try it
 
@@ -63,13 +63,13 @@ Start a new message in Lou (a new skill or setting is available from your next m
 
 Lou should answer with `pending-sap-orders`. Then ask for a real number:
 
-> How many orders are stuck in Pending status today?
+> Give me the query for orders stuck in Pending status today
 
-Lou will ask which channel you want (digital, non-digital or all) and then run the query.
+Lou will ask which channel you want (digital, non-digital or all) and then give you the SOQL to copy and run yourself in Salesforce. Lou does not run it unless you ask it to, for example: "run it for me".
 
-## First run: Salesforce sign-in
+## Optional: letting Lou run a query (Salesforce sign-in)
 
-The first time Lou runs a query it opens a separate Chrome window. Sign in there with your SSO and tell Lou when you are done. Lou never sees your password, and every query runs with your own Salesforce permissions. If Lou asks permission to install a browser helper called `playwright`, approve it; it is only needed to read that window's session.
+This only applies when you explicitly ask Lou to run a query. The first time, Lou opens a separate Chrome window. Sign in there with your SSO and tell Lou when you are done. Lou never sees your password, and every query runs with your own Salesforce permissions. If Lou asks permission to install a browser helper called `playwright`, approve it; it is only needed to read that window's session.
 
 ## Updating
 

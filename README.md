@@ -23,9 +23,9 @@ Follow [INSTALL.md](INSTALL.md). In short: clone this repository, copy `skill/ap
 
 ## Using the library with Lou
 
-Ask your question in plain language, for example "how many orders are stuck in Pending status today?". Lou searches the library, asks for any missing value (for example digital, non-digital or all orders), fills in the parameters, runs the query with your own Salesforce permissions and shows the SOQL it used.
+Ask your question in plain language, for example "how many orders are stuck in Pending status today?". Lou searches the library, asks for any missing value (for example digital, non-digital or all orders), fills in the parameters and gives you the ready-to-use SOQL. Lou does not run it: you copy it and run it yourself in Salesforce (for example in Developer Console or Workbench). Lou only executes a query, with your own Salesforce permissions, when you explicitly ask it to.
 
-If nothing in the library fits, Lou builds the query from scratch and offers to save it here.
+If nothing in the library fits, Lou drafts the query from scratch and, once you have run it and confirmed it works, offers to save it here.
 
 ## Adding a query
 
